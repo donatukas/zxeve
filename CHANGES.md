@@ -1,5 +1,11 @@
 # zxeve - kas naujo
 
+## 0.5
+
+- Vilniaus BASIC: meniu Mašina → Vilniaus BASIC arba mygtukas „BASIC“
+  (64 KB ROM ZX klonui, +2A puslapiai).
+- Įkelti ROM... priima 64 KB ROM (+2A / +3, 4 puslapiai).
+
 ## 0.4
 
 - Starto efektas (galima išjungti: Rodinys → Starto efektas).

@@ -24,6 +24,23 @@ builtin** arba meniu **FT81x → builtin**.
 
 `zxeve-debug.exe` - tas pats, tik su konsole (matyti visas žurnalas).
 
+### „Open File - Security Warning“ / „Unknown Publisher“
+
+`zxeve.exe` nėra skaitmeniškai pasirašytas, o iš interneto atsisiųstus
+failus Windows pažymi („Mark of the Web“), todėl paleidžiant klausia, ar
+tikrai paleisti. Programai tai netrukdo - galima spausti **Run** ir nuimti
+varnelę **Always ask before opening this file**. Kad langas visai
+neišlįstų:
+
+- **prieš išpakuojant** - dešiniu pelės mygtuku ant atsisiųsto `.zip` →
+  **Properties** → apačioje pažymėti **Unblock** → **OK**, tada
+  išpakuoti;
+- **jau išpakavus** - PowerShell lange, atsidarius `zxeve` aplanką:
+  `Get-ChildItem -Recurse | Unblock-File`
+
+Jei pasirodo mėlynas **„Windows protected your PC“** (SmartScreen) -
+**More info → Run anyway**.
+
 ## Ką galima atidaryti
 
 Meniu **Failas → Atidaryti** (F3) arba tiesiog nutempkite failą į langą:
@@ -42,6 +59,14 @@ Meniu **Failas → Atidaryti** (F3) arba tiesiog nutempkite failą į langą:
 paleidžia ZX Lua, o AUTORUN.LUA iš karto rodo vaizdą FT81x lange ir groja
 AY. Dar kartą paspaudus mygtuką - grįžtama į įprastą ZX Spectrum. Kitas ROM -
 **Mašina → Įkelti ROM...**
+
+## Vilniaus BASIC
+
+**Mašina → Vilniaus BASIC** (arba mygtukas **BASIC**) įkelia
+`vbasic\vbasic-64k.rom` - lietuviškas Vilniaus BASIC (BK-0010-01, 1986)
+64 KB ROM'e ZX Spectrum klonui. Paleidžiama kaip ZX +2A (4 ROM puslapiai),
+įjungus BASIC startuoja per ~2,4 s. Dar kartą paspaudus mygtuką - įprastas
+ZX Spectrum. Plačiau - `vbasic\README.md`.
 
 ## Klavišai
 
@@ -62,7 +87,7 @@ lange - lietimas (BT8XXEMU).
 ## Meniu
 
 - **Failas** - atidaryti, ZX ekrano ir FT81x kadro nuotraukos (PNG), išeiti.
-- **Mašina** - ZXRTOS / savas / standartinis ROM, reset, pauzė, realus
+- **Mašina** - ZXRTOS / Vilniaus BASIC / savas / standartinis ROM, reset, pauzė, realus
   laikas, garsas, greitas juostos įkėlimas, modelis: 48K, 128K, +2, +2A, +3,
   Pentagon 128.
 - **FT81x** - prijungtas ar ne, BT8XXEMU arba builtin, mastelis.
@@ -85,6 +110,8 @@ Pentagon 128 naudoja Sinclair 128K ROM (`roms\128p-*.rom`). TR-DOS ROM
 - **Nepasileidžia / lūžta** - šalia `zxeve.exe` atsiranda
   `zxeve-start.log` (starto žingsniai, lūžio vieta) ir
   `crashdb\reports\*.dmp` (Crashpad lūžio ataskaita). Juos atsiųskite.
+- **„Security Warning“ / „Unknown Publisher“** - žr. skyrių
+  „Paleidimas“ (Unblock).
 - **FT81x klaida paleidžiant** - įdiekite vc_redist.x64.exe arba
   perjunkite į builtin.
 - Žurnalas - `zxeve.log`; plačiau - `zxeve-debug.exe` konsolėje.
@@ -97,6 +124,7 @@ zxeve.conf, zlog.conf        nustatymai, žurnalo konfigūracija
 system\                      bibliotekos (DLL) ir Crashpad
 roms\                        ZX Spectrum ROM'ai
 zxrtos\                      ZXRTOS 1.0.0: ROM ir SD atvaizdas
+vbasic\                      Vilniaus BASIC: 64 KB ROM klonui
 fonts\                       šriftas (Roboto)
 LICENSES\                    trečiųjų šalių licencijos
 CHANGES.md                   kas naujo
